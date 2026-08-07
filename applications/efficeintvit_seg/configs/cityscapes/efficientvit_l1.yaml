@@ -1,0 +1,3 @@
+net_config:
+  name: efficientvit-seg-l1-cityscapes
+  backbone_init_from: null # path to a backbone-only .pt, see extract_backbone_weight.py

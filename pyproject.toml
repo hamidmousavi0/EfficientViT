@@ -1,0 +1,41 @@
+[project]
+name = "efficientvit-segmentaion"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "cityscapesscripts>=2.2.4",
+    "diffusers>=0.37.1",
+    "einops>=0.8.2",
+    "gradio==4.44.1",
+    "gradio-box-promptable-image>=0.0.1",
+    "gradio-clickable-arrow-dropdown>=0.0.3",
+    "gradio-point-promptable-image>=0.0.3",
+    "gradio-sbmp-promptable-image>=0.0.3",
+    "huggingface-hub>=1.13.0",
+    "ipdb>=0.13.13",
+    "lvis>=0.5.3",
+    "matplotlib>=3.10.9",
+    "numpy>=2.2.6",
+    "omegaconf>=2.3.0",
+    "onnx>=1.21.0",
+    "onnxruntime==1.19.2",
+    "onnxscript>=0.7.0",
+    "onnxsim>=0.6.3",
+    "opencv-python>=4.13.0.92",
+    "pip>=26.1.1",
+    "pycocotools>=2.0.11",
+    "scikit-image>=0.25.2",
+    "scipy>=1.15.3",
+    "timm>=1.0.26",
+    "torch>=2.11.0",
+    "torch-fidelity>=0.4.0",
+    "torchdiffeq>=0.2.5",
+    "torchmetrics>=1.9.0",
+    "torchprofile>=0.1.0",
+    "torchvision>=0.26.0",
+    "tqdm>=4.67.3",
+    "transformers>=5.8.0",
+    "wandb[media]>=0.26.1",
+]

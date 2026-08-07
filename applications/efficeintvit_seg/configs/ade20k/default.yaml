@@ -1,0 +1,43 @@
+# Default training config for EfficientViT-Seg on ADE20K (150 classes).
+# See the note in configs/cityscapes/default.yaml -- exact paper hyperparameters
+# are not published; these follow common ADE20K training practice
+# (short-side resize to 512, random-scale + crop, ~150k total iterations).
+
+data_provider:
+  dataset: ade20k
+  data_dir: /dataset/ade20k
+  min_scale: 0.5
+  max_scale: 2.0
+  photometric_distortion: true
+  ignore_index: -1
+  eval_crop_size: 512
+  base_batch_size: 16
+  valid_size: null
+  n_worker: 8
+  image_size: 512 # train crop size
+  drop_last: true
+
+run_config:
+  n_epochs: 120 # ~ 120 * (20210 / 16) ~= 151k iters
+  base_lr: 0.00006
+  warmup_epochs: 3
+  warmup_lr: 0.0
+  lr_schedule_name: cosine
+  lr_schedule_param: {}
+  optimizer_name: adamw
+  optimizer_params:
+    eps: 1.0e-08
+    betas:
+    - 0.9
+    - 0.999
+  weight_decay: 0.01
+  no_wd_keys:
+  - norm
+  - bias
+  grad_clip: null
+  reset_bn: false
+  reset_bn_size: 16000
+  reset_bn_batch_size: 100
+  eval_image_size: null
+  ignore_index: -1
+  label_smooth: 0.0

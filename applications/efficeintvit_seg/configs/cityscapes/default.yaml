@@ -1,0 +1,49 @@
+# Default training config for EfficientViT-Seg on Cityscapes (19 classes).
+#
+# NOTE ON HYPERPARAMETERS: the EfficientViT paper/README does not publish the
+# exact segmentation training recipe (only architecture + final mIoU numbers
+# are reported). The values below follow (a) the same optimizer/schedule
+# machinery already used for EfficientViT-Cls in this repo (AdamW + cosine
+# LR with warmup, via apps/trainer/run_config.py), and (b) common practice
+# for Cityscapes semantic segmentation (random-scale + crop augmentation,
+# ImageNet-pretrained backbone, ~150-190k total iterations). Adjust
+# n_epochs/base_lr/base_batch_size to match your compute budget.
+
+data_provider:
+  dataset: cityscapes
+  data_dir: /dataset/cityscapes
+  min_scale: 0.5
+  max_scale: 2.0
+  photometric_distortion: false
+  ignore_index: -1
+  eval_crop_size: null # null -> evaluate at native (1024, 2048) resolution
+  base_batch_size: 16
+  valid_size: null
+  n_worker: 8
+  image_size: 1024-1024 # train crop size (h-w)
+  drop_last: true
+
+run_config:
+  n_epochs: 220 # ~ 220 * (2975 / 16) ~= 41k iters; raise for closer-to-paper budgets
+  base_lr: 0.00006
+  warmup_epochs: 5
+  warmup_lr: 0.0
+  lr_schedule_name: cosine
+  lr_schedule_param: {}
+  optimizer_name: adamw
+  optimizer_params:
+    eps: 1.0e-08
+    betas:
+    - 0.9
+    - 0.999
+  weight_decay: 0.01
+  no_wd_keys:
+  - norm
+  - bias
+  grad_clip: null
+  reset_bn: false
+  reset_bn_size: 16000
+  reset_bn_batch_size: 100
+  eval_image_size: null
+  ignore_index: -1
+  label_smooth: 0.0
