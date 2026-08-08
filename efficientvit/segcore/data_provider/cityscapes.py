@@ -111,7 +111,7 @@ class CityscapesDataset(Dataset):
 class CityscapesDataProvider(DataProvider):
     name = "cityscapes"
 
-    data_dir = "/dataset/cityscapes"
+    data_dir = "/home/deepevolve/Document/EfficientVit/dataset/cityscapes"
     n_classes = 19
     mean_std = {"mean": [0.485, 0.456, 0.406], "std": [0.229, 0.224, 0.225]}
 

@@ -11,7 +11,7 @@
 
 data_provider:
   dataset: cityscapes
-  data_dir: /dataset/cityscapes
+  data_dir: /home/deepevolve/Document/EfficientVit/dataset/cityscapes
   min_scale: 0.5
   max_scale: 2.0
   photometric_distortion: false

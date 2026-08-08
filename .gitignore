@@ -9,6 +9,7 @@ wheels/
 TensorRT-10.16.1.11/
 assets/
 torch2trt/
+dataset/
 # Virtual environments
 .venv
 
